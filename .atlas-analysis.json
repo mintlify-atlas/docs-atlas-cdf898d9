@@ -1,0 +1,75 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "git-snapshot",
+  "projectDescription": "A checkpoint tool for your Git working directory that saves and restores your exact state.",
+  "theme": "aspen",
+  "primaryColor": "#F97316",
+  "lightColor": "#FB923C",
+  "darkColor": "#EA580C",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Core Concepts",
+        "pages": [
+          "concepts/snapshots",
+          "concepts/vs-git-stash",
+          "concepts/storage"
+        ]
+      },
+      {
+        "group": "Command Reference",
+        "pages": [
+          "commands/overview",
+          "commands/create",
+          "commands/list",
+          "commands/show",
+          "commands/restore",
+          "commands/delete",
+          "commands/prune",
+          "commands/rename"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides/workflows",
+          "guides/selective-restore",
+          "guides/best-practices"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "troubleshooting",
+          "faq"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Non-destructive snapshots - keep working while having restore points",
+    "Preserves staging state - staged files restore as staged",
+    "Named checkpoints with custom names or auto-generated hashes",
+    "Selective restore - restore only staged, unstaged, or untracked files",
+    "Repo-aware - snapshots tied to their repository",
+    "XDG-compliant storage in ~/.local/share/git-snapshots/"
+  ],
+  "publicApiSurface": [
+    "git-snapshot [name] - Create a snapshot",
+    "git-snapshot create [name] - Explicit create",
+    "git-snapshot list [--all] - List snapshots",
+    "git-snapshot show <name> - Show snapshot details",
+    "git-snapshot restore <name> [--staged-only|--unstaged-only|--untracked-only] - Restore snapshot",
+    "git-snapshot delete <name> [...] - Delete snapshots",
+    "git-snapshot prune - Delete all snapshots for current repo",
+    "git-snapshot rename <name> <new-name> - Rename snapshot"
+  ]
+}
