@@ -140,7 +140,7 @@ Snapshots are stored in `~/.local/share/git-snapshots/` (XDG-compliant).
 **File format:** `name.hash.snapshot` (e.g., `my-feature.a1b2c3d4.snapshot`)
 
 Each `.snapshot` file is a tarball containing:
-```
+```text
 metadata.json       # snapshot info (repo, branch, commit, timestamp, file lists)
 staged/             # full contents of staged files
 unstaged/           # full contents of unstaged files
