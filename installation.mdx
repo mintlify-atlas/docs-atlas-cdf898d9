@@ -1,0 +1,223 @@
+---
+title: Installation
+description: Install git-snapshot using curl or build from source
+---
+
+# Installation
+
+Install git-snapshot using a one-line curl command, or clone and build from source.
+
+## Quick install
+
+The fastest way to get started:
+
+<Steps>
+  <Step title="Run the install script">
+    Execute the one-line installer:
+
+    ```bash
+    curl -fsSL https://raw.githubusercontent.com/mhm13dev/git-snapshot/main/install.sh | bash
+    ```
+
+    This installs git-snapshot to `/usr/local/bin` by default.
+  </Step>
+
+  <Step title="Verify installation">
+    Check that git-snapshot is available:
+
+    ```bash
+    git-snapshot help
+    ```
+
+    You should see the help output with all available commands.
+  </Step>
+
+  <Step title="Create your first snapshot">
+    Navigate to a Git repository and create a test snapshot:
+
+    ```bash
+    cd your-repo
+    git-snapshot test
+    ```
+
+    Output:
+    ```
+    Snapshot created: test.a1b2c3d4.snapshot
+
+      Staged files:    2
+      Unstaged files:  1
+      Untracked files: 0
+
+    Restore with:
+      git-snapshot restore test
+    ```
+  </Step>
+</Steps>
+
+## Custom installation directory
+
+If you want to install to a different directory (e.g., `~/.local/bin`):
+
+<Steps>
+  <Step title="Create the directory if needed">
+    ```bash
+    mkdir -p ~/.local/bin
+    ```
+  </Step>
+
+  <Step title="Run installer with custom path">
+    ```bash
+    curl -fsSL https://raw.githubusercontent.com/mhm13dev/git-snapshot/main/install.sh | bash -s -- ~/.local/bin
+    ```
+  </Step>
+
+  <Step title="Add to PATH if needed">
+    If `~/.local/bin` is not in your PATH, add it:
+
+    For bash:
+    ```bash
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+    source ~/.bashrc
+    ```
+
+    For zsh:
+    ```bash
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+    source ~/.zshrc
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  The installer will automatically detect if the install directory is not in your PATH and provide instructions.
+</Note>
+
+## Install from source
+
+For development or if you prefer building locally:
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/mhm13dev/git-snapshot.git
+    cd git-snapshot
+    ```
+  </Step>
+
+  <Step title="Run the local installer">
+    ```bash
+    ./install.sh
+    ```
+
+    The installer will detect the local source and install from there instead of downloading.
+  </Step>
+
+  <Step title="Verify installation">
+    ```bash
+    git-snapshot --help
+    ```
+  </Step>
+</Steps>
+
+## Requirements
+
+git-snapshot is a Bash script with minimal dependencies:
+
+- **Bash** (version 4.0 or later)
+- **Git** (any recent version)
+- **curl** or **wget** (for installation only)
+- **tar** (for creating and extracting snapshots)
+- **jq** (optional, for better JSON handling)
+
+<Note>
+  Most Unix-like systems (Linux, macOS) have these tools pre-installed.
+</Note>
+
+## Updating git-snapshot
+
+To update to the latest version, simply re-run the installer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mhm13dev/git-snapshot/main/install.sh | bash
+```
+
+The installer will detect the existing installation and prompt you to overwrite:
+
+```
+git-snapshot is already installed at /usr/local/bin/git-snapshot
+Overwrite? [y/N] y
+```
+
+## Uninstallation
+
+To remove git-snapshot:
+
+```bash
+# Remove the executable
+sudo rm /usr/local/bin/git-snapshot
+
+# Optionally, remove all snapshots
+rm -rf ~/.local/share/git-snapshots
+```
+
+<Warning>
+  Removing `~/.local/share/git-snapshots` will delete all your saved snapshots permanently. Make sure you don't need them before removing this directory.
+</Warning>
+
+## Troubleshooting
+
+### Permission denied during installation
+
+If you see permission errors:
+
+```bash
+Need sudo to write to /usr/local/bin
+```
+
+The installer will automatically use `sudo`. Enter your password when prompted.
+
+Alternatively, install to a user-writable directory:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mhm13dev/git-snapshot/main/install.sh | bash -s -- ~/.local/bin
+```
+
+### Command not found after installation
+
+If you get `command not found: git-snapshot`:
+
+1. Check if the install directory is in your PATH:
+   ```bash
+   echo $PATH
+   ```
+
+2. If the install directory is missing, add it to your shell configuration (see "Add to PATH" above)
+
+3. Reload your shell:
+   ```bash
+   source ~/.bashrc  # or ~/.zshrc
+   ```
+
+### curl vs wget
+
+The installer works with both curl and wget:
+
+```bash
+# Using curl (recommended)
+curl -fsSL https://raw.githubusercontent.com/mhm13dev/git-snapshot/main/install.sh | bash
+
+# Using wget
+wget -qO- https://raw.githubusercontent.com/mhm13dev/git-snapshot/main/install.sh | bash
+```
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Learn how to create and restore snapshots
+  </Card>
+  
+  <Card title="Introduction" icon="book" href="/introduction">
+    Understand when to use git-snapshot vs git stash
+  </Card>
+</CardGroup>

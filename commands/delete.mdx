@@ -1,0 +1,158 @@
+---
+title: delete
+description: Remove one or more snapshots
+---
+
+The `delete` command permanently removes one or more snapshots from storage.
+
+## Syntax
+
+```bash
+git-snapshot delete <name> [name2] [...]
+```
+
+Alias: `rm`
+
+```bash
+git-snapshot rm <name> [name2] [...]
+```
+
+## Parameters
+
+- `name`: One or more snapshot names, hashes, or partial identifiers to delete
+
+## Examples
+
+### Delete a single snapshot
+
+```bash
+git-snapshot delete my-feature
+```
+
+Output:
+```
+This will delete 1 snapshot(s):
+  my-feature.a1b2c3d4
+
+Are you sure? [y/N] y
+Deleted: my-feature.a1b2c3d4.snapshot
+
+1 snapshot(s) deleted.
+```
+
+### Delete multiple snapshots
+
+```bash
+git-snapshot delete my-feature experiment-1 old-work
+```
+
+Output:
+```
+This will delete 3 snapshot(s):
+  my-feature.a1b2c3d4
+  experiment-1.b5c6d7e8
+  old-work.c9d0e1f2
+
+Are you sure? [y/N] y
+Deleted: my-feature.a1b2c3d4.snapshot
+Deleted: experiment-1.b5c6d7e8.snapshot
+Deleted: old-work.c9d0e1f2.snapshot
+
+3 snapshot(s) deleted.
+```
+
+### Delete by hash
+
+```bash
+git-snapshot delete a1b2c3d4
+```
+
+### Delete using rm alias
+
+```bash
+git-snapshot rm my-feature
+```
+
+### Abort deletion
+
+```bash
+git-snapshot delete my-feature
+```
+
+Output:
+```
+This will delete 1 snapshot(s):
+  my-feature.a1b2c3d4
+
+Are you sure? [y/N] n
+Aborted.
+```
+
+## Behavior
+
+- The command prompts for confirmation before deleting
+- Multiple snapshots can be deleted in a single command
+- If the same snapshot is matched multiple times, it's only deleted once
+- The command only deletes snapshots from the current repository
+- Deletion is permanent and cannot be undone
+
+<Warning>
+Deleted snapshots cannot be recovered. Make sure you no longer need the snapshot before confirming deletion.
+</Warning>
+
+## Repository filtering
+
+The `delete` command only operates on snapshots from the current repository:
+
+```bash
+git-snapshot delete other-repo-snapshot
+```
+
+Output:
+```
+Error: The following snapshots were not found:
+  other-repo-snapshot
+```
+
+## Error handling
+
+### Snapshot not found
+
+```bash
+git-snapshot delete nonexistent
+```
+
+Output:
+```
+Error: The following snapshots were not found:
+  nonexistent
+```
+
+### Multiple snapshots not found
+
+```bash
+git-snapshot delete nonexistent another-missing
+```
+
+Output:
+```
+Error: The following snapshots were not found:
+  nonexistent
+  another-missing
+```
+
+### Missing parameter
+
+```bash
+git-snapshot delete
+```
+
+Output:
+```
+Error: Please provide at least one snapshot name or hash
+Usage: git-snapshot delete <name> [name2] ...
+```
+
+## See also
+
+- [prune](/commands/prune) - Delete all snapshots for the current repository

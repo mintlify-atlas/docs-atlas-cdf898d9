@@ -1,0 +1,105 @@
+---
+title: Command reference
+description: Complete reference for all git-snapshot commands
+---
+
+git-snapshot provides a simple interface for managing working directory snapshots. Below is a summary of all available commands.
+
+## Commands
+
+### create
+
+Create a new snapshot of your current working directory state.
+
+```bash
+git-snapshot [name]
+git-snapshot create [name]
+```
+
+Saves staged changes, unstaged changes, and untracked files into a single snapshot.
+
+[Learn more about create →](/commands/create)
+
+### list
+
+List all snapshots for the current repository.
+
+```bash
+git-snapshot list [--all]
+```
+
+By default, shows only snapshots for the current repository. Use `--all` to see snapshots from all repositories.
+
+[Learn more about list →](/commands/list)
+
+### show
+
+Display detailed information about a specific snapshot.
+
+```bash
+git-snapshot show <name>
+```
+
+Shows metadata and lists all files stored in the snapshot.
+
+[Learn more about show →](/commands/show)
+
+### restore
+
+Restore a snapshot to your working directory.
+
+```bash
+git-snapshot restore <name> [options]
+```
+
+Supports selective restore with `--staged-only`, `--unstaged-only`, or `--untracked-only` flags.
+
+[Learn more about restore →](/commands/restore)
+
+### delete
+
+Delete one or more snapshots.
+
+```bash
+git-snapshot delete <name> [name2] ...
+```
+
+Permanently removes snapshots. Prompts for confirmation before deletion.
+
+[Learn more about delete →](/commands/delete)
+
+### prune
+
+Delete all snapshots for the current repository.
+
+```bash
+git-snapshot prune
+```
+
+Removes all snapshots associated with the current repository. Prompts for confirmation before deletion.
+
+[Learn more about prune →](/commands/prune)
+
+### rename
+
+Rename an existing snapshot.
+
+```bash
+git-snapshot rename <name> <new-name>
+```
+
+Changes the name of a snapshot while preserving its hash identifier.
+
+[Learn more about rename →](/commands/rename)
+
+## Quick reference
+
+| Command | Description |
+| --- | --- |
+| `create [name]` | Create a snapshot |
+| `list [--all]` | List snapshots |
+| `show <name>` | Show snapshot details |
+| `restore <name>` | Restore a snapshot |
+| `delete <name>...` | Delete snapshot(s) |
+| `prune` | Delete all snapshots for current repo |
+| `rename <name> <new>` | Rename a snapshot |
